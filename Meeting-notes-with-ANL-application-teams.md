@@ -10,6 +10,15 @@
 
 - How to start deployment: Arvind will introduce developer Alex to help us deploy gordonbell work on ThetaGPU
 - TODO: summary the above two papers and follow up with Arvind and Alex for deployment
+**Domain Application:** study the mechanisms of infectivity of the SARS-CoV-2 spike protein.
+**Traditional physical approach:** a number of experimental methods, including x-ray crystallography, cryoelectron (cryo-EM) microscopy, and cryo-EM tomography. 
+**Surrogate model:** all-atom molecular dynamics (MD) simulations.
+**Computational challenges:** MD simulations generate tremendous amounts of data. For example, the simulations of the WE sampling of the spike protein’s closed-to-open state generated over 100 terabytes of data. It imposes a heavy burden on understanding the intrinsic latent dimensions along which large-scale conformational transitions can be characterized.
+**Solutions:** AI-driven multiscale MD simulations. It collectively couples these breakthrough simulations with artificial intelligence (AI) based methods as part of an integrated workflow that transfers knowledge gained at one scale to ‘drive’ (enhance) sampling at another.
+**experiment environments:** 
+- hardware: TACC Frontera and ORNL Summit systems; V-100 GPUs
+- software: CuPy, NVIDIA NSight Compute 2020 GPU profiling tool, Intel msr-tools
+- observations: training performance: it is rather lightweight that cannot utilize the full GPU and thus only delivering 20% of theoretical peak performance. NAMD simulation performance: with the increase of the compute node, the speedup increases but the scaling efficiency decreases, i.e., the performance improvement is sub-linear.
 
 ### Meeting with OpenFoam (CFD application)
 - Attendees: Min, Xiaodong, Romit Maulik
