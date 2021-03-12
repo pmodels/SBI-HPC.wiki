@@ -32,6 +32,7 @@
     - https://github.com/argonne-lcf/sdl_ai_workshop
     - PythonFOAM: In-situ data analyses with OpenFOAM and Python (same insitu infra as in https://github.com/argonne-lcf/sdl_ai_workshop/tree/master/05_Simulation_ML)
 
+
 - Plasma fluid model closures (https://arxiv.org/abs/2002.04106): Not good start. The conclusion of this work was that interaction with surrogate model is not good way to go?
 
 - TODO:
