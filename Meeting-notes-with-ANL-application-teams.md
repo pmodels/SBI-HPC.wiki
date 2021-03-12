@@ -11,7 +11,7 @@
       **Surrogate model:** all-atom molecular dynamics (MD) simulations.  
       **Computational challenges:** MD simulations generate tremendous amounts of data. For example, the simulations of the WE sampling of the spike protein’s closed-to-open state generated over 100 terabytes of data. It imposes a heavy burden on understanding the intrinsic latent dimensions along which large-scale conformational transitions can be characterized.  
       **Solutions:** AI-driven multiscale MD simulations. It collectively couples these breakthrough simulations with artificial intelligence (AI) based methods as part of an integrated workflow that transfers knowledge gained at one scale to ‘drive’ (enhance) sampling at another.  
-      **experiment environments:**
+      **Experiments:**
       - hardware: TACC Frontera and ORNL Summit systems; V-100 GPUs
       - software: CuPy, NVIDIA NSight Compute 2020 GPU profiling tool, Intel msr-tools
       - observations: training performance: it is rather lightweight that cannot utilize the full GPU and thus only delivering 20% of theoretical peak performance. NAMD simulation performance: with the increase of the compute node, the speedup increases but the scaling efficiency decreases, i.e., the performance improvement is sub-linear.
@@ -31,7 +31,22 @@
     - https://github.com/argonne-lcf/TensorFlowFoam
     - https://github.com/argonne-lcf/sdl_ai_workshop
     - PythonFOAM: In-situ data analyses with OpenFOAM and Python (same insitu infra as in https://github.com/argonne-lcf/sdl_ai_workshop/tree/master/05_Simulation_ML)
-
+    - Geophysical_NAS: Recurrent Neural Network Architecture Search for Geophysical Emulation  
+      https://arxiv.org/pdf/2004.10928.pdf  
+      https://github.com/rmjcs2020/Geophysical_NAS
+      #### Summary 
+      **Domain application:** Geophysical forecasting (e.g., atmospheric and oceanic modeling)  
+      **Traditional physical approach:** relying on the confluence of experimental observations and statistical analyses. E.g., ensembling partial differential equation (PDE)- based forecasts of different weather models.  
+      **Surrogate model:** proper-orthogonal decomposition-based long short-term memory networks (POD-LSTM).  
+      **Challenges:** The construction of an LSTM architecture for this purpose is generally based on trial and error, requires human expertise, and consumes significant development time.  
+      **Solutions:** Using an automated neural architecture search (NAS) approach to generate stacked LSTM architectures for POD-LSTM for a real-world geophysical data set. Three algorithms are used for NAS: Aging evolution (AE), Distributed RL method (RL), and Random search method (RS).  
+      **Experiments:** 
+      - hardware: Theta cluster; each node of Theta is a 64-core Intel Knights Landing processor with 192GB DDR4 memory.
+      - software: Python 3.6.6, TensorFlow 1.14, and DeepHyper 0.1.7.
+      - key observations:
+*Efficiency of different algorithms*: it runs AE, RL, and RS on 128 compute nodes of Theta. AE obtains optimal architectures in a much shorter duration.
+*Scaling*: the node utilization of AE and that of RS are similar and are above 0.9 for up to 256 nodes; for 512 nodes, the utilization drops below 0.87. The node utilization for RL is poor, hovering around 0.5. 
+AE consistently is able to evaluate more architecture evaluations than RS and RL can for a fixed wall time than RS and RL can for a fixed wall time. And, RS and RL's number of evaluated architectures is sub-linear to the increase of compute nodes.
 
 - Plasma fluid model closures (https://arxiv.org/abs/2002.04106): Not good start. The conclusion of this work was that interaction with surrogate model is not good way to go?
 
