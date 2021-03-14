@@ -10,12 +10,22 @@
         and cryo-EM tomography.   
       **Surrogate model:** all-atom molecular dynamics (MD) simulations.  
       **Computational challenges:** MD simulations generate tremendous amounts of data. For example, the simulations of the WE sampling of the spike protein’s closed-to-open state generated over 100 terabytes of data. It imposes a heavy burden on understanding the intrinsic latent dimensions along which large-scale conformational transitions can be characterized.  
-      **Solutions:** AI-driven multiscale MD simulations. It collectively couples these breakthrough simulations with artificial intelligence (AI) based methods as part of an integrated workflow that transfers knowledge gained at one scale to ‘drive’ (enhance) sampling at another.  
-      **Experiments:**
+      **Solutions:** AI-driven multiscale MD simulations. It collectively couples these breakthrough simulations with artificial intelligence (AI) based methods as part of an integrated workflow that transfers knowledge gained at one scale to ‘drive’ (enhance) sampling at another.    
+      **Experiments:** 
       - hardware: TACC Frontera and ORNL Summit systems; V-100 GPUs
       - software: CuPy, NVIDIA NSight Compute 2020 GPU profiling tool, Intel msr-tools
-      - observations: training performance: it is rather lightweight that cannot utilize the full GPU and thus only delivering 20% of theoretical peak performance. NAMD simulation performance: with the increase of the compute node, the speedup increases but the scaling efficiency decreases, i.e., the performance improvement is sub-linear.
-    - https://www.sciencedirect.com/science/article/abs/pii/S0959440X20302190
+      - observations: training performance: it is rather lightweight that cannot utilize the full GPU and thus only delivering 20% of theoretical peak performance. NAMD simulation performance: with the increase of the compute node, the speedup increases but the scaling efficiency decreases, i.e., the performance improvement is sub-linear.  
+
+    - Review article: https://www.sciencedirect.com/science/article/abs/pii/S0959440X20302190
+      #### Summary 
+      **Domain application:** intrinsically disordered proteins (IDP) structure-function relationships  
+      **Traditional physical approaches:** structure determination techniques including X-ray crystallography, nuclear magnetic resonance (NMR), and cryo-electron microscopy (cryo-EM).  
+      **Surrogate model:** artificial intelligence (AI) and machine learning (ML) based multiscale simulations.  
+      **Model details:** 
+      - characterizing the conformational heterogeneity of IDP ensembles: use AI/ML methods to quantify the statistical dependencies in atomistic fluctuations to obtain biophysically-relevant low-dimensional representations spanned by IDP landscapes. Use ML techniques such as anharmonic conformational analysis (ANCA) to analyze IDP ensembles, especially in the context of disorder-to-order transitions. Use deep neural networks such as autoencoders to progressively extract multiscale features from raw inputs.  
+      - multiscaling IDP ensembles to model emergent phenomena: Use generative adversarial networks (GAN) to enhance sampling, where on-the-fly training is used to modify the potential energy surface. Use AI/ML to iteratively fit and refine force-field parameters in a data-driven fashion. 
+      - inferring mechanisms of IDP function: use AI approaches, augmented with Bayesian approaches to bridge the gaps between experiments and simulations. 
+
     - https://github.com/DeepDriveMD/DeepDriveMD-pipeline
     - https://github.com/DeepDriveMD/GordonBell
 
