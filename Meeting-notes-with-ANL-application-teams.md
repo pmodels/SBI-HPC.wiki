@@ -1,3 +1,30 @@
+### Meeting with PtychoNN (Ptychographic image reconstruction)
+- Attendees: Min, Xiaodong, Tekin Bicer
+- CANDLE team has examples for using several different AI techniques: active learning, reinformance learning, surrogate model.
+
+- Resources:
+    - https://aip.scitation.org/doi/10.1063/5.0013065
+      #### Summary 
+      **Domain application:** ptychographic imaging (inverse problem: recovering lost phase information from measured intensities)  
+      **Traditional physical approach:** model-based iterative phase retrieval methods, including ePIE, maximum-likelihood-based methods, and so on.  
+      **Limitations:**
+      - computationally expensive
+      - requiring manual tuning of phase retrieval parameters (e.g., the choice of algorithms and the initial image and probe guess)
+      - requiring a large degree of overlap of the measurement area (adjacent measured scan points need to overlap by at least 50%), thus drastically limit the area or volume of the sample that can be scanned in a given amount of time
+  
+      **Surrogate model:** a deep convolutional neural network that learns a direct mapping from the reciprocal space data to the sample amplitude and phase.  
+      **Model details:** the neural network architecture consists of three components:  
+         - an encoder arm consisting of convolutional and max-pooling layers that learns a representation (encoding) in the feature space of the input x-ray diffraction data.  
+         - two decoder arms consisting of convolutional and upsampling layers that learn to map from the encoding of the input data to real-space amplitude and phase, respectively.  
+
+      For a scan of 161x161 points, the first 100 lines of the experimental scan are used for training the network, and the remaining 61 lines are used for validating.  
+      **Advantages:** 
+      - PtychoNN is ~300 times faster compared to Ptycholib (ePIE based reconstruction) while preserves remarkable accuracy.
+      - PtychoNN enables sparse-sampled pytchography since it learns a direct relation between diffraction data and image structure and phase. It relaxes the scan overlap constraint and accelerates data acquisition by a factor of 5.
+      - PtychoNN can generate reasonable predictions when trained on a small dataset of as few as 800 experimental samples (3% of the total scan area).  
+
+    - https://github.com/mcherukara/PtychoNN
+
 ### Meeting with CANDLE
 - Attendees: Min, Xiaodong, Arvind Ramanathan
 - CANDLE team has examples for using several different AI techniques: active learning, reinformance learning, surrogate model.
