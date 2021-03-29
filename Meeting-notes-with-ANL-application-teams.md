@@ -1,6 +1,6 @@
 ### Meeting with PtychoNN (Ptychographic image reconstruction)
 - Attendees: Min, Xiaodong, Tekin Bicer
-- CANDLE team has examples for using several different AI techniques: active learning, reinformance learning, surrogate model.
+- PtychoNN utilizes a CNN as the surrogate of ptychographic imaging reconstruction. For the data with similar measurement setting and object features, transfer learning is potentially applicable.
 
 - Resources:
     - https://aip.scitation.org/doi/10.1063/5.0013065
